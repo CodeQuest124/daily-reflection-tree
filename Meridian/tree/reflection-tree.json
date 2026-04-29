@@ -1,0 +1,313 @@
+{
+  "nodes": [
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "End of day. Take a breath.\n\nThis is a short reflection — about 5 minutes. There are no right answers. You'll pick from fixed options, and the tree will meet you where you are.\n\nLet's begin.",
+      "options": [],
+      "target": "A0_OPEN"
+    },
+    {
+      "id": "A0_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "Before we get into the details — pick one word that captures today:",
+      "options": [
+        { "label": "Stormy", "value": "stormy", "signal": "axis1:external" },
+        { "label": "Steady", "value": "steady", "signal": "axis1:internal" },
+        { "label": "Scattered", "value": "scattered", "signal": "axis1:external" },
+        { "label": "Focused", "value": "focused", "signal": "axis1:internal" },
+        { "label": "Mixed", "value": "mixed", "signal": "axis1:internal" }
+      ],
+      "target": "A1_Q1"
+    },
+    {
+      "id": "A1_Q1",
+      "parentId": "A0_OPEN",
+      "type": "question",
+      "text": "Think about the main challenge you faced today. How would you finish this sentence: 'The day went the way it did because...'",
+      "options": [
+        { "label": "...of decisions I made and how I responded to things", "value": "my_decisions", "signal": "axis1:internal" },
+        { "label": "...of what other people did or didn't do", "value": "others_actions", "signal": "axis1:external" },
+        { "label": "...circumstances lined up against me", "value": "circumstances", "signal": "axis1:external" },
+        { "label": "...of a mix — some mine, some not", "value": "mixed_causes", "signal": "axis1:internal" }
+      ],
+      "target": "A1_Q2"
+    },
+    {
+      "id": "A1_Q2",
+      "parentId": "A1_Q1",
+      "type": "question",
+      "text": "At the hardest moment today — what did you actually do?",
+      "options": [
+        { "label": "I pushed through and made a call, even without full information", "value": "pushed_through", "signal": "axis1:internal" },
+        { "label": "I waited to see what would happen before committing", "value": "waited", "signal": "axis1:external" },
+        { "label": "I adapted — changed the plan and kept moving", "value": "adapted", "signal": "axis1:internal" },
+        { "label": "I felt stuck — the situation had the upper hand", "value": "felt_stuck", "signal": "axis1:external" }
+      ],
+      "target": "A1_DECISION"
+    },
+    {
+      "id": "A1_DECISION",
+      "parentId": "A1_Q2",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "condition": "axis1.dominant=internal", "target": "A1_REFLECT_INT" },
+        { "condition": "axis1.dominant=external", "target": "A1_REFLECT_EXT" }
+      ]
+    },
+    {
+      "id": "A1_REFLECT_INT",
+      "parentId": "A1_DECISION",
+      "type": "reflection",
+      "text": "You described today as '{A0_OPEN.label}' — and your account shows someone who was navigating rather than just enduring.\n\nThat's not luck. That's the habit of looking for where you have a move.\n\nThe question to carry forward: were all of those moves conscious? Or did some happen on autopilot?",
+      "options": [],
+      "target": "BRIDGE_1_2"
+    },
+    {
+      "id": "A1_REFLECT_EXT",
+      "parentId": "A1_DECISION",
+      "type": "reflection",
+      "text": "Today pulled your attention outward — to what others did, what went wrong, what wasn't in your control. That's an honest response to a hard day.\n\nHere's what's also true: somewhere in a '{A0_OPEN.label}' day, you made at least one call — even if it was just how long to stay frustrated.\n\nThat call is worth noticing.",
+      "options": [],
+      "target": "BRIDGE_1_2"
+    },
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": null,
+      "type": "bridge",
+      "text": "Now let's look at the shape of today from a different angle — what moved through your hands.",
+      "options": [],
+      "target": "A2_Q1"
+    },
+    {
+      "id": "A2_Q1",
+      "parentId": "BRIDGE_1_2",
+      "type": "question",
+      "text": "Think about the three or four things that actually happened today. Which frame fits best?",
+      "options": [
+        { "label": "I was mostly putting things out into the world — helping, building, moving things forward", "value": "giving", "signal": "axis2:contribution" },
+        { "label": "I was mostly receiving — feedback, tasks, demands from others", "value": "receiving", "signal": "axis2:entitlement" },
+        { "label": "I was tracking whether the effort I put in was being noticed or credited", "value": "tracking_credit", "signal": "axis2:entitlement" },
+        { "label": "I was heads-down on my own work without much sense of flow", "value": "heads_down", "signal": "axis2:contribution" }
+      ],
+      "target": "A2_Q2"
+    },
+    {
+      "id": "A2_Q2",
+      "parentId": "A2_Q1",
+      "type": "question",
+      "text": "At some point today, something didn't go the way you deserved or expected. How did you interpret it?",
+      "options": [
+        { "label": "I got less credit or recognition than the work warranted", "value": "underrecognized", "signal": "axis2:entitlement" },
+        { "label": "The situation was unfair but I focused on what I could do next", "value": "unfair_but_moved", "signal": "axis2:contribution" },
+        { "label": "It didn't land as an injustice — things just didn't click today", "value": "just_didnt_click", "signal": "axis2:contribution" },
+        { "label": "I kept score — I knew exactly what I was owed", "value": "kept_score", "signal": "axis2:entitlement" }
+      ],
+      "target": "A2_Q3"
+    },
+    {
+      "id": "A2_Q3",
+      "parentId": "A2_Q2",
+      "type": "question",
+      "text": "Did anything happen today that you did specifically because it would help someone else — not because it was required or strategic?",
+      "options": [
+        { "label": "Yes — I can think of at least one concrete thing", "value": "yes_concrete", "signal": "axis2:contribution" },
+        { "label": "Maybe — I'm not sure if it was genuinely for them or partly self-serving", "value": "maybe_unsure", "signal": "axis2:contribution" },
+        { "label": "Not really — I was focused on getting through my own list", "value": "no_own_list", "signal": "axis2:entitlement" },
+        { "label": "I don't think that question occurred to me until now", "value": "didnt_occur", "signal": "axis2:entitlement" }
+      ],
+      "target": "A2_DECISION"
+    },
+    {
+      "id": "A2_DECISION",
+      "parentId": "A2_Q3",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "condition": "axis2.dominant=contribution", "target": "A2_REFLECT_CON" },
+        { "condition": "axis2.dominant=entitlement", "target": "A2_REFLECT_ENT" }
+      ]
+    },
+    {
+      "id": "A2_REFLECT_CON",
+      "parentId": "A2_DECISION",
+      "type": "reflection",
+      "text": "The pattern today was contribution — you were more focused on what you were putting in than what you were getting out.\n\nThat orientation creates a kind of forward momentum. People who work that way rarely run dry.\n\nOne thing to keep honest: was the contribution visible to you, or just automatic? If you can name it, it's more likely to happen again.",
+      "options": [],
+      "target": "BRIDGE_2_3"
+    },
+    {
+      "id": "A2_REFLECT_ENT",
+      "parentId": "A2_DECISION",
+      "type": "reflection",
+      "text": "Today had a strong current of 'what do I get from this' — and that's not a character flaw, it's just a natural response when effort isn't recognized or the day feels transactional.\n\nHere's what's interesting: the moments where you contributed without keeping score are usually the ones people remember most clearly — including you.\n\nOne question to sit with: what would today have felt like if you'd stopped tracking?",
+      "options": [],
+      "target": "BRIDGE_2_3"
+    },
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": null,
+      "type": "bridge",
+      "text": "One more lens — the widest one. Let's look at who was in your field of vision today.",
+      "options": [],
+      "target": "A3_Q1"
+    },
+    {
+      "id": "A3_Q1",
+      "parentId": "BRIDGE_2_3",
+      "type": "question",
+      "text": "When you think about the people around you today — colleagues, a manager, someone upstream or downstream in your work — which is closest to true?",
+      "options": [
+        { "label": "I was aware of at least one person beyond myself — their situation registered", "value": "aware_others", "signal": "axis3:other" },
+        { "label": "Most of my attention was on my own work, my own problems, my own timeline", "value": "own_focus", "signal": "axis3:self" },
+        { "label": "I was aware of others mainly in terms of how they affected me", "value": "aware_impact_on_me", "signal": "axis3:self" },
+        { "label": "Someone else's situation genuinely shaped how I spent part of my day", "value": "shaped_by_other", "signal": "axis3:other" }
+      ],
+      "target": "A3_Q2"
+    },
+    {
+      "id": "A3_Q2",
+      "parentId": "A3_Q1",
+      "type": "question",
+      "text": "At some point today, did you do something that had no direct benefit to you but helped the work or the team move forward?",
+      "options": [
+        { "label": "Yes — I can name it specifically", "value": "yes_specific", "signal": "axis3:other" },
+        { "label": "I think so, but I'd have to search for it", "value": "think_so", "signal": "axis3:other" },
+        { "label": "Probably not — today was about getting my own work done", "value": "probably_not", "signal": "axis3:self" },
+        { "label": "The question feels strange — I'm not sure what 'no benefit to me' even looks like in my job", "value": "feels_strange", "signal": "axis3:self" }
+      ],
+      "target": "A3_Q3"
+    },
+    {
+      "id": "A3_Q3",
+      "parentId": "A3_Q2",
+      "type": "question",
+      "text": "Finish this sentence: 'The most meaningful thing that happened today was...'",
+      "options": [
+        { "label": "...something I accomplished for myself", "value": "for_myself", "signal": "axis3:self" },
+        { "label": "...something that made a difference for someone else", "value": "for_someone_else", "signal": "axis3:other" },
+        { "label": "...something I learned that I'll carry forward", "value": "learning", "signal": "axis3:other" },
+        { "label": "...honestly nothing stands out as particularly meaningful", "value": "nothing_stood_out", "signal": "axis3:self" },
+        { "label": "...a moment of connection — brief, but real", "value": "connection", "signal": "axis3:other" }
+      ],
+      "target": "A3_DECISION"
+    },
+    {
+      "id": "A3_DECISION",
+      "parentId": "A3_Q3",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "condition": "axis3.dominant=other", "target": "A3_REFLECT_OTHER" },
+        { "condition": "axis3.dominant=self", "target": "A3_REFLECT_SELF" }
+      ]
+    },
+    {
+      "id": "A3_REFLECT_OTHER",
+      "parentId": "A3_DECISION",
+      "type": "reflection",
+      "text": "Your attention moved beyond yourself today — someone else's situation was real to you, not just background.\n\nThat capacity to hold another person's experience alongside your own isn't common. It's the thing that turns a job into work that matters.\n\nThe question for tomorrow: where could you direct that outward attention most usefully?",
+      "options": [],
+      "target": "SUMMARY_DECISION"
+    },
+    {
+      "id": "A3_REFLECT_SELF",
+      "parentId": "A3_DECISION",
+      "type": "reflection",
+      "text": "Today, your frame was largely your own — your tasks, your progress, your experience of the day. That's not wrong. There are days when you need to hunker down.\n\nBut meaning tends to come from somewhere beyond the self. Not always dramatically — sometimes it's just one brief moment where you look up and see someone else.\n\nWhat would have looked different today if you'd found one of those moments?",
+      "options": [],
+      "target": "SUMMARY_DECISION"
+    },
+    {
+      "id": "SUMMARY_DECISION",
+      "parentId": null,
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "condition": "axis1.dominant=internal AND axis2.dominant=contribution AND axis3.dominant=other", "target": "SUMMARY_VVA" },
+        { "condition": "axis1.dominant=internal AND axis2.dominant=contribution AND axis3.dominant=self", "target": "SUMMARY_VVS" },
+        { "condition": "axis1.dominant=internal AND axis2.dominant=entitlement AND axis3.dominant=other", "target": "SUMMARY_VEA" },
+        { "condition": "axis1.dominant=internal AND axis2.dominant=entitlement AND axis3.dominant=self", "target": "SUMMARY_VES" },
+        { "condition": "axis1.dominant=external AND axis2.dominant=contribution AND axis3.dominant=other", "target": "SUMMARY_XCA" },
+        { "condition": "axis1.dominant=external AND axis2.dominant=contribution AND axis3.dominant=self", "target": "SUMMARY_XCS" },
+        { "condition": "axis1.dominant=external AND axis2.dominant=entitlement AND axis3.dominant=other", "target": "SUMMARY_XEA" },
+        { "condition": "axis1.dominant=external AND axis2.dominant=entitlement AND axis3.dominant=self", "target": "SUMMARY_XES" }
+      ]
+    },
+    {
+      "id": "SUMMARY_VVA",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and you showed up for it.\n\nYou navigated rather than drifted. You gave more than you counted. And your attention reached past your own experience to include someone else's.\n\nThat combination — ownership, generosity, and perspective — is rare. It's worth naming.\n\nFor tomorrow: the risk with this pattern is that it can become invisible to you. Notice one moment where you chose this, consciously. Let it be a decision, not just a habit.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_VVS",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and you steered through it.\n\nYou owned your moves and focused on contributing rather than collecting credit. Your attention stayed close to home though — mostly your own work, your own frame.\n\nNothing wrong with that. But meaning tends to travel in the direction of other people.\n\nFor tomorrow: find one moment where you look up from your own work and ask what someone nearby actually needs. It doesn't have to be big.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_VEA",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — you made calls, you navigated, you kept agency. And your attention reached others — their situation was real to you.\n\nThe gap in the middle is interesting: there's a current of tracking — what you deserved, what you earned. That's the thing to watch.\n\nOwnership and care for others are both present. The question is whether the accounting mindset gets in the way of both.\n\nFor tomorrow: one day without keeping score. Not forever — just one day. See what that changes.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_VES",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and your agency was intact. You made decisions. You moved.\n\nThe pattern though is inward: tracking credit, tracking what you deserved, frame mostly self-referential.\n\nYou have the fuel — you're not stuck in circumstance. The question is where you aim it.\n\nFor tomorrow: direct some of that capacity outward. Find one thing to do that no one will notice and that helps the work move anyway.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_XCA",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and the current was against you, or felt that way.\n\nAnd yet: you contributed. You helped. Your attention included other people. That's generosity under friction — which is the harder kind.\n\nWhat's worth reclaiming is the sense of authorship. Not blaming yourself — just finding the one move that was yours.\n\nFor tomorrow: start the day by naming one thing that is entirely in your hands. Own that one thing completely.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_XCS",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and you kept contributing even when it felt like the situation was in charge.\n\nYour attention was close to home though — your experience, your frame, your timeline.\n\nThere's a useful tension here: you were generous with your effort but not quite with your attention.\n\nFor tomorrow: the thing that might break through the sense of 'circumstances in control' is someone else's perspective. Find one person and actually ask how their day went.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_XEA",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — the day happened to you, credit felt unfairly distributed, and yet — you saw other people. Their experience registered.\n\nThat's the most interesting thing about today's pattern: the empathy is real even when the agency and the generosity feel in short supply.\n\nFor tomorrow: use that empathy as a lever. When you notice someone else's situation, ask yourself: what could I do here? Even something small reactivates the sense that you're an agent in this, not just a recipient.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "SUMMARY_XES",
+      "parentId": "SUMMARY_DECISION",
+      "type": "summary",
+      "text": "Today was '{A0_OPEN.label}' — and that word lands with weight, doesn't it?\n\nThe day ran the show. Credit felt short. The frame was tight around yourself.\n\nThis is the combination that's hardest to see from the inside — and you're seeing it now. That's the whole point of this.\n\nFor tomorrow: three small moves. One moment where you pick your response rather than react. One thing you do for someone else without expectation. One time you ask a colleague 'how is this going for you?' and actually wait for the answer.",
+      "options": [],
+      "target": "END"
+    },
+    {
+      "id": "END",
+      "parentId": null,
+      "type": "end",
+      "text": "That's the reflection.\n\nSame time tomorrow.",
+      "options": [],
+      "target": null
+    }
+  ]
+}
